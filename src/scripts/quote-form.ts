@@ -1,4 +1,4 @@
-import { $, $$ } from './motion';
+import { $, $$, scrollToEl, headerHeight } from './motion';
 import { site } from '../config/site';
 
 // Quote forms: friendly inline validation, URL prefill, file label, JSON submit to /api/quote.
@@ -69,10 +69,27 @@ $$<HTMLFormElement>('form[data-quote-form]').forEach((form) => {
     errBox.hidden = false;
   };
 
+  // Multi-step forms: Continue validates the current step only; Back never validates.
+  const steps = $$('.qstep', form);
+  const prog = $$('.qform__prog li', form);
+  let cur = 0;
+  const go = (i: number) => {
+    cur = i;
+    steps.forEach((s, j) => s.classList.toggle('is-on', j === i));
+    prog.forEach((p, j) => p.classList.toggle('is-on', j <= i));
+    if (form.getBoundingClientRect().top < headerHeight()) scrollToEl(form);
+    const first = $<HTMLElement>('input:not([type=hidden]):not([type=checkbox]):not([tabindex="-1"]),select,textarea', steps[i]);
+    if (first && innerWidth > 640) first.focus({ preventScroll: true });
+  };
+  $$('[data-next]', form).forEach((b) => b.addEventListener('click', () => { if (validate(steps[cur])) go(cur + 1); }));
+  $$('[data-prev]', form).forEach((b) => b.addEventListener('click', () => go(cur - 1)));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (errBox) errBox.hidden = true;
-    if (!validate(form)) return;
+    // Enter pressed before the last step acts like Continue.
+    if (steps.length && cur < steps.length - 1) { if (validate(steps[cur])) go(cur + 1); return; }
+    if (!validate(steps.length ? steps[cur] : form)) return;
     const files = $$<HTMLInputElement>('input[type=file]', form).flatMap((i) => Array.from(i.files ?? []));
     if (files.reduce((n, f) => n + f.size, 0) > MAX_TOTAL) { showError('Attachments are over the 10 MB limit.'); return; }
     const btn = $<HTMLButtonElement>('button[type=submit]', form);

@@ -1,0 +1,113 @@
+---
+/**
+ * Full 3-step quote form (Project, Timing, Contact). Posts to /api/quote/ (JSON), the server is the authority.
+ * Steps are all visible without JS; scripts/quote-form.ts turns them into a stepper.
+ */
+import Button from '../ui/Button.astro';
+import { solutions } from '../../data/nav';
+import { projectTypes, stages, roleOptions, notSure, fileAccept } from '../../data/form-options';
+interface Props { formName: string; presetScope?: string }
+const { formName, presetScope } = Astro.props;
+const scopes = [...solutions.map((s) => s.title), notSure];
+// The nav titles differ from the preset only by the "&" encoding, so compare plainly.
+const arrow = '<path d="M1 7h12M8 2l5 5-5 5"/>';
+---
+<form class="qform" action="/api/quote/" method="post" enctype="multipart/form-data" novalidate data-quote-form data-steps>
+  <input type="hidden" name="form_name" value={formName} />
+  <input type="hidden" name="page_url" value="" />
+  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+  <ol class="qform__prog" aria-hidden="true"><li class="is-on"><i></i>Project</li><li><i></i>Timing</li><li><i></i>Contact</li></ol>
+
+  <fieldset class="qstep is-on" data-step="1">
+    <legend class="qstep__t">What do you need?</legend>
+    <div class="chips" role="group" aria-label="Scope">
+      {scopes.map((s) => <label class="chip"><input type="checkbox" name="scope" value={s} checked={s === presetScope} /><span>{s}</span></label>)}
+    </div>
+    <div class="fgrid">
+      <label class="f"><span>Project type</span>
+        <select name="project_type"><option value="">Select</option>{projectTypes.map((o) => <option>{o}</option>)}</select></label>
+      <label class="f"><span>Project ZIP code <em>*</em></span><input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="43215" required /></label>
+    </div>
+    <div class="qstep__nav"><button type="button" class="btn btn--primary" data-next><span>Continue</span><svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" set:html={arrow} /></button></div>
+  </fieldset>
+
+  <fieldset class="qstep" data-step="2">
+    <legend class="qstep__t">When does it need to be on site?</legend>
+    <div class="fgrid">
+      <label class="f"><span>Project stage</span>
+        <select name="stage"><option value="">Select</option>{stages.map((o) => <option>{o}</option>)}</select></label>
+      <label class="f"><span>Required on site by</span><input type="month" name="needed_by" /></label>
+    </div>
+    <label class="f"><span>Quantities, specified products or notes</span><textarea name="message" rows="3" placeholder="e.g. 18,000 sq ft insulated metal wall panel, specified brand and finish"></textarea></label>
+    <label class="file"><input type="file" name="files" multiple accept={fileAccept} aria-label="Attach drawings, a spec section or a schedule" /><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 11V2M4.5 5.5L8 2l3.5 3.5M2 11v3h12v-3" /></svg><span data-file-label>Attach drawings, a spec section or a schedule</span></label>
+    <div class="qstep__nav"><button type="button" class="link-btn" data-prev>Back</button><button type="button" class="btn btn--primary" data-next><span>Continue</span><svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" set:html={arrow} /></button></div>
+  </fieldset>
+
+  <fieldset class="qstep" data-step="3">
+    <legend class="qstep__t">Where should we send the quote?</legend>
+    <div class="fgrid">
+      <label class="f"><span>Full name <em>*</em></span><input name="name" autocomplete="name" required /></label>
+      <label class="f"><span>Company <em>*</em></span><input name="company" autocomplete="organization" required /></label>
+      <label class="f"><span>Work email <em>*</em></span><input type="email" name="email" autocomplete="email" required /></label>
+      <label class="f"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" /></label>
+      <label class="f f--full"><span>Your role</span>
+        <select name="role"><option value="">Select</option>{roleOptions.map((o) => <option>{o}</option>)}</select></label>
+    </div>
+    <div class="qstep__nav"><button type="button" class="link-btn" data-prev>Back</button><Button type="submit" arrow>Send request</Button></div>
+    <p class="fnote">A specialist replies within one business day. We never share your details.</p>
+  </fieldset>
+</form>
+<p class="qform__error" role="alert" hidden data-form-error></p>
+<div class="ok" role="status" aria-live="polite" data-form-ok>
+  <p class="eyebrow">Request received</p>
+  <h3 class="h3">Thanks. A specialist will reply within one business day.</h3>
+</div>
+<style is:global>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);font-size:var(--fs-sm);color:var(--ink-2);transition:background .2s,color .2s,box-shadow .2s}
+.chip:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
+.chip input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.qform{display:block}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.f{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.fgrid .f{margin-top:0}
+.f--full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:12px 14px;border:1px solid transparent;border-radius:0;background:var(--grey);font:inherit;font-size:.9375rem;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='M2 3.5l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.f textarea{resize:vertical;min-height:96px}
+.f input:hover,.f select:hover,.f textarea:hover{background-color:var(--grey-2)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;background-color:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(184,149,90,.25)}
+.f.is-err input,.f.is-err select{border-color:#b3261e;background-color:#fff}
+.f .err{font-size:var(--fs-xs);color:#b3261e}
+.sec--grey .f input,.sec--grey .f select,.sec--grey .f textarea{background-color:var(--grey)}
+.file{position:relative;display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border:1px dashed var(--line-2);border-radius:0;font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer;transition:border-color .2s,background .2s}
+.file:hover,.file.is-drag{border-color:var(--gold);background:rgba(184,149,90,.06)}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file svg{flex:none;color:var(--gold-d)}
+.file--big{flex-direction:column;justify-content:center;text-align:center;padding:28px 16px;margin-top:0}
+.file--big span{font-weight:500;color:var(--ink)}
+.file small{display:block;font-weight:400;font-size:var(--fs-xs);color:var(--ink-3);margin-top:4px}
+.qform__prog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.qform__prog li{display:flex;flex-direction:column;gap:8px;font-size:var(--fs-xs);font-weight:500;color:var(--ink-3)}
+.qform__prog i{display:block;height:3px;border-radius:3px;background:var(--grey-2);position:relative;overflow:hidden}
+.qform__prog i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.qform__prog li.is-on{color:var(--ink)}
+.qform__prog li.is-on i::after{transform:none}
+
+.qstep.is-on{display:block;animation:fadeUp .45s var(--e) both}
+.qstep__t{font-family:var(--f-head);font-weight:500;font-size:1.25rem;letter-spacing:-.015em;margin-bottom:16px;padding:0}
+.qstep .chips{margin-bottom:4px}
+.qstep .chip span{min-height:38px;font-size:.8125rem}
+.qstep__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px}
+.qstep[data-step="1"] .qstep__nav{justify-content:flex-end}
+.qform__error{margin-top:16px;font-size:var(--fs-sm);color:#b3261e}.qform__error a{text-decoration:underline}.qform__error[hidden]{display:none}.fnote{font-size:var(--fs-xs);color:var(--ink-3);margin-top:12px}.link-btn{font-size:var(--fs-sm);color:var(--ink-3);min-height:44px;padding:0 4px}.link-btn:hover{color:var(--ink)}
+.js .qstep{display:none}.js .qstep.is-on{display:block;animation:fadeUp .45s var(--e) both}html:not(.js) .qstep+.qstep{margin-top:32px}html:not(.js) .qform__prog,html:not(.js) [data-next],html:not(.js) [data-prev]{display:none}.qstep{border:0;padding:0;margin:0;min-width:0}.qstep__t{float:left;width:100%}.qstep__t+*{clear:both}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}}
+</style>
+<script>
+  import '../../scripts/quote-form';
+</script>

@@ -22,3 +22,11 @@
   question: Which areas do you serve?
   answer: We are based in Columbus, Ohio and support projects across Ohio, the Midwest and nationally for data center and mission-critical work.
   scope: [home]
+- id: day-2-work
+  question: What is Day 2 infrastructure work in a data center?
+  answer: "Day 2 work is everything that happens after a facility opens: expansions, density and cooling upgrades, retrofits and repairs, usually carried out around live operations."
+  scope: [data-center-evolution]
+- id: dc-expansions
+  question: How does Blackforest Supply support data center expansions?
+  answer: We keep critical materials ready, plan deliveries around live-site access and stay involved from planning through closeout, so each phase is not waiting on material.
+  scope: [data-center-evolution]

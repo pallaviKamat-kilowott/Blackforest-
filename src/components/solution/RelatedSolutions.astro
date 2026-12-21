@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { solutions, href } from '../../data/nav';
+interface Props { slugs: string[]; eyebrow?: string; heading?: string }
+const { slugs, eyebrow = 'Related', heading = 'Often sourced together' } = Astro.props;
+const cards = slugs.map((s) => solutions.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x);
+---
+<section class="sec">
+  <div class="wrap">
+    <div class="split-head">
+      <header class="shead"><p class="eyebrow">{eyebrow}</p><h2 class="h2" data-reveal>{heading}</h2></header>
+    </div>
+    <div class={`svc${cards.length === 2 ? ' svc--2' : ''}`} data-stagger>
+      {cards.map((s) => (
+        <a class="svc__card" href={href(s.slug)}>
+          <span class="svc__img"><Image src={s.feat.image} alt="" width={600} height={420} widths={[400, 600]} sizes="(max-width: 640px) 100vw, 45vw" loading="lazy" /></span>
+          <span class="svc__body">
+            <span class="svc__n">{s.number}</span>
+            <b class="h4">{s.title}</b>
+            <span class="svc__d">{s.feat.text}</span>
+            <span class="tlink">Learn more <svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:global>
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc--2{grid-template-columns:repeat(2,1fr)}
+.svc__card{display:flex;flex-direction:column;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .4s var(--e),transform .5s var(--e)}
+.svc__card:hover{box-shadow:inset 0 0 0 1px var(--line-2),0 24px 48px -28px rgba(0,0,0,.25);transform:translateY(-4px)}
+.svc__img{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--grey)}
+.svc__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
+.svc__card:hover .svc__img img{transform:scale(1.05)}
+.svc__body{display:flex;flex-direction:column;gap:8px;padding:24px;flex:1}
+.svc__n{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--gold-d)}
+.svc__d{font-size:var(--fs-sm);color:var(--ink-3);flex:1;margin-bottom:8px}
+.sec--grey .svc__card{box-shadow:none}
+@media (max-width:1024px){.svc,.svc--2{grid-template-columns:1fr 1fr}.svc>:nth-child(3):last-child{grid-column:1/-1}}@media (max-width:640px){.svc,.svc--2{grid-template-columns:1fr}.svc>:nth-child(3):last-child{grid-column:auto}}
+</style>

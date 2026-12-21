@@ -121,7 +121,7 @@ main { padding-top: var(--hdr); }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Eyebrow-style labels use the body face (prototype "heading rhythm" layer), not mono. */
-html .hero__pill, html .lcheck__pill, html .fx__k, html .roles__img figcaption span, html .svx__k, html .mega__h, html .mega__fl, html .mnav__h, html .ftr__h {
+html .hero__pill, html .lcheck__pill, html .fx__k, html .roles__img figcaption span, html .svx__k, html .mega__h, html .mega__fl, html .mnav__h, html .ftr__h, html .uses__h {
   font-family: var(--f-body); letter-spacing: 0; font-weight: 500;
 }
 .lcheck__pill { display: flex; width: fit-content; font-size: .8125rem; line-height: 1.4; margin-bottom: 20px; }

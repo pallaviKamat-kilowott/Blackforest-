@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SolutionHero from '../components/solution/SolutionHero.astro';
+import SystemsList from '../components/solution/SystemsList.astro';
+import WhySource from '../components/solution/WhySource.astro';
+import QuoteSection from '../components/solution/QuoteSection.astro';
+import RelatedSolutions from '../components/solution/RelatedSolutions.astro';
+import FaqList from '../components/faq/FaqList.astro';
+import CtaBand from '../components/cta/CtaBand.astro';
+import { faqJsonLd } from '../components/faq/FaqJsonLd';
+import { site } from '../config/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('solutions');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const url = `${site.url}/${entry.id}/`;
+const isService = d.kind === 'service';
+const group = isService ? { label: 'Services', href: '/#services' } : { label: 'Building systems', href: '/#solutions' };
+const crumbs = [{ label: 'Home', href: '/' }, group, { label: d.title }];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: d.title, item: url },
+  ],
+};
+const serviceLd = {
+  '@context': 'https://schema.org', '@type': 'Service', name: d.title, description: d.hero.lede,
+  provider: { '@type': 'Organization', name: site.name }, areaServed: 'US',
+};
+---
+<BaseLayout title={d.seo.title} description={d.seo.description} jsonLd={[breadcrumbLd, serviceLd, await faqJsonLd(entry.id)]}>
+  <SolutionHero
+    eyebrowNumber={isService ? `S${d.number - 4}` : String(d.number).padStart(2, '0')}
+    title={d.title} headline={d.hero.headline} lede={d.hero.lede} image={d.hero.image} imageAlt={d.hero.imageAlt} crumbs={crumbs}
+  />
+  <SystemsList {...d.included} />
+  <WhySource {...d.why} />
+  <FaqList scope={entry.id} heading="Common questions" />
+  <QuoteSection {...d.quote} />
+  <RelatedSolutions slugs={d.related} />
+  <CtaBand />
+</BaseLayout>

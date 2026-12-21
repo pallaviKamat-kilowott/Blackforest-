@@ -1,0 +1,31 @@
+---
+import QuoteForm from '../forms/QuoteForm.astro';
+import { site } from '../../config/site';
+interface Props { heading: string; formName: string; scopeValue: string }
+const { heading, formName, scopeValue } = Astro.props;
+---
+<section class="sec sec--grey" id="quote">
+  <div class="wrap qwrap">
+    <div class="qwrap__side">
+      <p class="eyebrow">Request a quote</p>
+      <h2 class="h3 qwrap__h">{heading}</h2>
+      <ol class="next">
+        <li><b>1</b><span>Tell us the scope and when it has to be on site.</span></li>
+        <li><b>2</b><span>A specialist reviews it for long-lead risk.</span></li>
+        <li><b>3</b><span>You get pricing, lead times and alternatives within one business day.</span></li>
+      </ol>
+      <p class="qwrap__alt">Prefer to talk? <a class="tlink" href={site.phone.href}>{site.phone.display}</a></p>
+    </div>
+    <div class="qwrap__form"><QuoteForm formName={formName} presetScope={scopeValue} /></div>
+  </div>
+</section>
+<style is:global>
+.qwrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:start}
+.qwrap__side .h3{margin-bottom:28px;font-size:clamp(1.6rem,1.3rem + 1vw,2.25rem);max-width:18ch}
+.qwrap__form,.contact__form{background:#fff;border-radius:0;padding:clamp(24px,3vw,40px);box-shadow:0 1px 0 var(--line)}
+.qwrap__alt{margin-top:28px;font-size:var(--fs-sm);color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.next{display:flex;flex-direction:column}
+.next li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line);font-size:.9375rem;color:var(--ink-2)}
+.next b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--f-mono);font-weight:400;font-size:11px}
+@media (max-width:1024px){.qwrap{grid-template-columns:1fr}}
+</style>

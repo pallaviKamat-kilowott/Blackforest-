@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '../ui/Button.astro';
+import Breadcrumbs from '../layout/Breadcrumbs.astro';
+interface Props { eyebrowNumber: string; title: string; headline: string; lede: string; image: ImageMetadata; imageAlt: string; crumbs: { label: string; href?: string }[] }
+const { eyebrowNumber, title, headline, lede, image, imageAlt, crumbs } = Astro.props;
+---
+<section class="dhero">
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <div class="dhero__in">
+      <div class="dhero__copy">
+        <p class="eyebrow"><span class="dhero__n">{eyebrowNumber}</span>{title}</p>
+        <h1 class="h1 h1--md" data-split>{headline}</h1>
+        <p class="lede lede--lg">{lede}</p>
+        <div class="dhero__act">
+          <Button href="#quote" arrow>Request a quote</Button>
+          <Button href="/#lead-time-check" variant="line">Free lead-time check</Button>
+        </div>
+        <p class="micro"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" /></svg> Reply within one business day</p>
+      </div>
+      <figure class="dhero__img" data-reveal>
+        <Image src={image} alt={imageAlt} width={900} height={700} widths={[480, 720, 900]} sizes="(max-width: 1024px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+      </figure>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/split-headings';
+</script>
+<style is:global>
+.dhero{padding:clamp(28px,4vw,48px) 0 clamp(56px,6vw,88px)}
+.dhero__in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.dhero__copy .h1{margin-bottom:24px}
+.dhero__n{font-family:var(--f-mono);padding:4px 8px;border-radius:0;background:var(--grey);color:var(--ink)}
+.dhero__img{border-radius:0;overflow:hidden;aspect-ratio:5/4;background:var(--grey)}
+.dhero__img img{width:100%;height:100%;object-fit:cover}
+.dhero__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}@media (max-width:1024px){.dhero__in{grid-template-columns:1fr}}@media (max-width:640px){.dhero__act .btn{flex:1 1 100%}}
+</style>
