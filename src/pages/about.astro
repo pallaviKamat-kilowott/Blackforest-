@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DetailHero from '../components/layout/DetailHero.astro';
+import AboutStory from '../components/about/AboutStory.astro';
+import AboutValues from '../components/about/AboutValues.astro';
+import WhereWeWork from '../components/about/WhereWeWork.astro';
+import CtaBand from '../components/cta/CtaBand.astro';
+import { about } from '../data/about';
+import { site } from '../config/site';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'About' }];
+const breadcrumbLd = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${site.url}/about/` },
+  ],
+};
+---
+<BaseLayout title={about.seo.title} description={about.seo.description} bodyClass="p-about" jsonLd={[breadcrumbLd]}>
+  <DetailHero {...about.hero} crumbs={crumbs} />
+  <AboutStory {...about.story} />
+  <AboutValues {...about.values} />
+  <WhereWeWork {...about.where} />
+  <CtaBand heading={about.cta.heading} lede={about.cta.lede} />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+interface Props { eyebrow: string; heading: string; items: { title: string; description: string }[] }
+const { eyebrow, heading, items } = Astro.props;
+---
+<section class="sec sec--grey">
+  <div class="wrap">
+    <header class="shead shead--c">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h2" data-reveal>{heading}</h2>
+    </header>
+    <ul class="vals" data-stagger>
+      {items.map((v, i) => (
+        <li><span>{String(i + 1).padStart(2, '0')}</span><b class="h4">{v.title}</b><p>{v.description}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style is:global>
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vals li{background:#fff;border-radius:0;padding:28px;display:flex;flex-direction:column;gap:10px}
+.vals span{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--gold-d);margin-bottom:24px}
+.vals p{font-size:.9375rem;color:var(--ink-3)}
+@media (max-width:1024px){.vals{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.vals{grid-template-columns:1fr}}
+</style>
