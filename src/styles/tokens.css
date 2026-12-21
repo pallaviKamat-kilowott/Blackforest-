@@ -1,0 +1,61 @@
+/* Design tokens extracted from the prototype's styles.css. See CLAUDE.md. */
+:root {
+  /* Color */
+  --white: #fff;
+  --grey: #f7f7f7;
+  --grey-2: #eeeeee;
+  --ink: #111;
+  --ink-2: #454545;
+  --ink-3: #6e6e6e;
+  --line: rgba(17, 17, 17, 0.1);
+  --line-2: rgba(17, 17, 17, 0.18);
+  --gold: #b8955a;
+  --gold-l: #d2b47f;
+  --gold-d: #8a6a33;
+  --green: #242b1d;
+  --green-2: #2f3826;
+  --black: #121212;
+
+  /* Fonts */
+  --f-head: 'Geist', system-ui, sans-serif;
+  --f-body: 'Google Sans Flex', system-ui, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Type scale */
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-lede: 1.0625rem;
+  --fs-lede-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-h1: clamp(2.4rem, 1.6rem + 3.2vw, 4.25rem);
+  --fs-h1-md: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
+  --fs-h2: clamp(1.85rem, 1.35rem + 1.9vw, 3rem);
+  --fs-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.875rem);
+  --fs-h4: 1.125rem;
+
+  /* Shape and layout */
+  --r: 0px;
+  --r-s: 0px;
+  --gut: 30px;
+  --max: 1488px;
+  --sec: 130px;
+  --head-gap: 72px;
+  --hdr: 72px;
+
+  /* Motion */
+  --e: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@media (max-width: 991px) {
+  :root { --sec: 80px; --head-gap: 56px; }
+}
+@media (max-width: 1024px) {
+  :root { --hdr: 64px; }
+}
+@media (max-width: 767px) {
+  :root { --gut: 20px; --sec: 60px; --head-gap: 40px; }
+}
+@media (max-width: 640px) {
+  :root { --fs-body: 0.9688rem; --fs-lede: 1rem; }
+}

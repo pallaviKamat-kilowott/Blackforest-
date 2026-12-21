@@ -1,0 +1,88 @@
+---
+import Logo from './Logo.astro';
+import Button from '../ui/Button.astro';
+import { site } from '../../config/site';
+import { solutions, footerCompany, href } from '../../data/nav';
+const groups = solutions.filter((s) => s.kind === 'group');
+const services = solutions.filter((s) => s.kind === 'service');
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <Logo light />
+        <p>{site.description}</p>
+        <Button href="/contact/" variant="light" size="sm" arrow>Request a quote</Button>
+      </div>
+      <nav class="ftr__col" aria-label="Building systems">
+        <p class="ftr__h">Building systems</p>
+        <ul>{groups.map((s) => <li><a href={href(s.slug)}>{s.title}</a></li>)}</ul>
+      </nav>
+      <nav class="ftr__col" aria-label="Services">
+        <p class="ftr__h">Services</p>
+        <ul>{services.map((s) => <li><a href={href(s.slug)}>{s.title}</a></li>)}</ul>
+      </nav>
+      <nav class="ftr__col" aria-label="Company">
+        <p class="ftr__h">Company</p>
+        <ul>{footerCompany.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <div class="ftr__col">
+        <p class="ftr__h">Contact</p>
+        <address>
+          <span class="ftr__k">Visit</span>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}
+          <span class="ftr__k">Call</span><a href={site.phone.href}>{site.phone.display}</a>
+          <span class="ftr__k">Email</span><a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+      </div>
+    </div>
+    <div class="ftr__bar">
+      <p class="ftr__copy">&copy; {year} {site.name}. All rights reserved.</p>
+      <p class="ftr__pw">Powered by <b>{site.builtBy}</b></p>
+      <div class="ftr__links">
+        <a href="/privacy/">Privacy policy</a>
+        <a href={site.social.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+        <a href="#main" class="ftr__totop" data-totop>
+          Back to top
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" /></svg>
+        </a>
+      </div>
+    </div>
+    <p class="ftr__legal">{site.legalNote}</p>
+  </div>
+</footer>
+
+<style is:global>
+  .ftr { background: var(--green); color: #fff; padding: var(--sec) 0 40px; overflow: hidden; }
+  .ftr__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px; padding-bottom: 64px; }
+  .ftr__brand p { margin: 24px 0 28px; font-size: 0.9375rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72); max-width: 380px; }
+  .ftr__h { font-family: var(--f-head); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-l); margin: 6px 0 24px; }
+  .ftr ul { display: grid; gap: 14px; font-size: 0.9375rem; }
+  .ftr ul a, .ftr address a, .ftr__links a { color: rgba(255, 255, 255, 0.78); transition: color 0.3s; }
+  .ftr ul a:hover, .ftr address a:hover, .ftr__links a:hover { color: #fff; }
+  .ftr address { font-size: 0.9375rem; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+  .ftr__k { display: block; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); margin: 18px 0 4px; }
+  .ftr__k:first-child { margin-top: 0; }
+  .ftr__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .ftr__bar p { font-size: 0.875rem; color: rgba(255, 255, 255, 0.55); }
+  .ftr__pw { text-align: center; white-space: nowrap; }
+  .ftr__pw b { font-weight: 600; color: #fff; }
+  .ftr__links { justify-self: end; display: flex; align-items: center; gap: 28px; font-size: 0.875rem; }
+  .ftr__links a { display: inline-flex; align-items: center; gap: 8px; }
+  .ftr__totop svg { transition: transform 0.4s var(--e); }
+  .ftr__totop:hover svg { transform: translateY(-3px); }
+  .ftr__legal { margin-top: 24px; font-size: 0.78rem; line-height: 1.7; color: rgba(255, 255, 255, 0.42); max-width: 920px; }
+  @media (max-width: 1024px) {
+    .ftr__grid { grid-template-columns: 1fr 1fr 1fr; gap: 48px 32px; }
+    .ftr__brand { grid-column: 1 / -1; }
+    .ftr__bar { grid-template-columns: 1fr; justify-items: start; gap: 12px; }
+    .ftr__links { justify-self: start; }
+  }
+  @media (max-width: 640px) {
+    .ftr { padding: 72px 0 96px; }
+    .ftr__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; padding-bottom: 48px; }
+    .ftr__grid > .ftr__col:last-child { grid-column: 1 / -1; }
+    .ftr ul { gap: 12px; font-size: 0.90625rem; }
+    .ftr__links { flex-wrap: wrap; gap: 20px; }
+  }
+</style>

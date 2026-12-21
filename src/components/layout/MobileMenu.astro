@@ -1,0 +1,34 @@
+---
+import Button from '../ui/Button.astro';
+import { site } from '../../config/site';
+import { solutions, href } from '../../data/nav';
+const groups = solutions.filter((s) => s.kind === 'group');
+const services = solutions.filter((s) => s.kind === 'service');
+---
+<div class="mnav" id="mnav">
+  <div class="mnav__in">
+    <p class="mnav__h">Building systems</p>
+    {groups.map((s) => <a href={href(s.slug)}>{s.title}</a>)}
+    <p class="mnav__h">Services</p>
+    {services.map((s) => <a href={href(s.slug)}>{s.title}</a>)}
+    <p class="mnav__h">Company</p>
+    <a href="/#how-we-work">How we work</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <div class="mnav__cta">
+      <Button href="/contact/" block arrow>Request a quote</Button>
+      <Button href={site.phone.href} variant="line" block>Call {site.phone.display}</Button>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .mnav { position: fixed; inset: var(--hdr) 0 0; z-index: 49; background: #fff; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--e), visibility 0s 0.3s; }
+  body.menu-open .mnav { opacity: 1; visibility: visible; transition: opacity 0.3s var(--e); }
+  body.menu-open { overflow: hidden; }
+  .mnav__in { padding: 8px var(--gut) 40px; }
+  .mnav__h { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-d); margin: 24px 0 4px; }
+  .mnav a:not(.btn) { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); font-family: var(--f-head); font-size: 1.0625rem; font-weight: 500; }
+  .mnav__cta { display: grid; gap: 10px; margin-top: 28px; }
+  @media (min-width: 1025px) { .mnav { display: none; } }
+</style>

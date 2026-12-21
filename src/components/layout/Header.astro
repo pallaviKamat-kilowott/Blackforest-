@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import Button from '../ui/Button.astro';
+import { site } from '../../config/site';
+import { solutions, megaDefault, mainLinks, href } from '../../data/nav';
+
+const path = Astro.url.pathname;
+const groups = solutions.filter((s) => s.kind === 'group');
+const services = solutions.filter((s) => s.kind === 'service');
+const isCur = (h: string) => (h.includes('#') ? false : path === h);
+const solutionsCurrent = solutions.some((s) => path === href(s.slug));
+
+// Feature-card data for the hover swap. Serialized for scripts/mega-menu.ts.
+const feat: Record<string, { href: string; k: string; t: string; l: string }> = {
+  default: { href: megaDefault.href, k: megaDefault.kicker, t: megaDefault.text, l: megaDefault.cta },
+};
+for (const s of solutions) feat[s.slug] = { href: href(s.slug), k: s.feat.kicker, t: s.feat.text, l: s.feat.cta };
+---
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      <div class="nav__dd" data-drop>
+        <button class:list={['nav__a', { 'is-cur': solutionsCurrent }]} type="button" aria-expanded="false" aria-controls="mega">
+          Solutions
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3" /></svg>
+        </button>
+        <div class="mega" id="mega">
+          <div class="wrap mega__in">
+            <div class="mega__col">
+              <p class="mega__h">Building systems</p>
+              {groups.map((s) => (
+                <a class="mega__a" href={href(s.slug)} data-feat={s.slug} aria-current={isCur(href(s.slug)) ? 'page' : undefined}>
+                  <span class="mega__n">{s.number}</span>
+                  <span><b>{s.title}</b><small>{s.short}</small></span>
+                </a>
+              ))}
+            </div>
+            <div class="mega__col">
+              <p class="mega__h">Services</p>
+              {services.map((s) => (
+                <a class="mega__a" href={href(s.slug)} data-feat={s.slug} aria-current={isCur(href(s.slug)) ? 'page' : undefined}>
+                  <span class="mega__n">{s.number}</span>
+                  <span><b>{s.title}</b><small>{s.short}</small></span>
+                </a>
+              ))}
+            </div>
+            <a class="mega__feat" href={megaDefault.href} data-feat-card>
+              <span class="mega__img">
+                <Image class="is-on" data-feat-img="default" src={megaDefault.image} alt="" width={400} height={260} loading="lazy" />
+                {solutions.map((s) => (
+                  <Image data-feat-img={s.slug} src={s.feat.image} alt="" width={400} height={260} loading="lazy" />
+                ))}
+              </span>
+              <span class="mega__fl" data-feat-k>{megaDefault.kicker}</span>
+              <b data-feat-t>{megaDefault.text}</b>
+              <span class="tlink">
+                <span data-feat-l>{megaDefault.cta}</span>
+                <svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" /></svg>
+              </span>
+            </a>
+            <script type="application/json" id="mega-feat" set:html={JSON.stringify(feat)} />
+          </div>
+        </div>
+      </div>
+      {mainLinks.map((l) => (
+        <a class:list={['nav__a', { 'is-cur': isCur(l.href) }]} href={l.href} aria-current={isCur(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="hdr__act">
+      <a class="hdr__tel" href={site.phone.href}>{site.phone.display}</a>
+      <Button class="hdr__cta" href="/contact/" size="sm" arrow>Request a quote</Button>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .hdr {
+    position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hdr); background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent; transition: transform 0.45s var(--e), border-color 0.3s;
+  }
+  .hdr.is-scrolled { border-color: var(--line); }
+  .hdr.is-hidden { transform: translateY(-100%); }
+  body.menu-open .hdr, body.drop-open .hdr { transform: none; }
+  .hdr__in { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .nav__a {
+    display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px;
+    font-size: var(--fs-sm); font-weight: 500; color: var(--ink-2); transition: color 0.2s, background 0.2s;
+  }
+  .nav__a:hover, .nav__a[aria-expanded='true'], .nav__a.is-cur { color: var(--ink); background: var(--grey); }
+  .nav__a svg { transition: transform 0.3s var(--e); }
+  .nav__a[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .hdr__act { display: flex; align-items: center; gap: 16px; flex: none; }
+  .hdr__tel { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-2); }
+  .hdr__tel:hover { color: var(--gold-d); }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 50%; position: relative; }
+  .burger i { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--ink); transition: transform 0.35s var(--e); }
+  .burger i:first-child { top: 18px; }
+  .burger i:last-child { top: 25px; }
+  body.menu-open .burger i:first-child { transform: translateY(3.5px) rotate(45deg); }
+  body.menu-open .burger i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  /* Solutions mega menu */
+  .mega {
+    position: fixed; left: 0; right: 0; top: var(--hdr); background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.18); opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.25s var(--e), transform 0.35s var(--e), visibility 0s 0.35s;
+  }
+  .nav__dd.is-open .mega { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s var(--e), transform 0.35s var(--e); }
+  .mega__in { display: grid; grid-template-columns: 1fr 1fr 320px; gap: 40px; padding-top: 32px; padding-bottom: 36px; }
+  .mega__h { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; padding-left: 12px; }
+  .mega__a { display: flex; gap: 14px; padding: 12px; transition: background 0.2s; }
+  .mega__a:hover, .mega__a[aria-current='page'] { background: var(--grey); }
+  .mega__n { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--gold-d); padding-top: 3px; min-width: 22px; }
+  .mega__a b { display: block; font-family: var(--f-head); font-weight: 500; font-size: 0.9375rem; letter-spacing: -0.01em; }
+  .mega__a small { display: block; font-size: 0.8125rem; color: var(--ink-3); margin-top: 2px; }
+  .mega__feat { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--grey); }
+  .mega__img { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 6px; background: var(--grey-2); }
+  .mega__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.45s ease, transform 0.8s var(--e); }
+  .mega__img img.is-on { opacity: 1; transform: scale(1); }
+  .mega__feat:hover img.is-on { transform: scale(1.04); }
+  .mega__fl { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-d); }
+  .mega__feat b { font-family: var(--f-head); font-weight: 500; font-size: 1rem; line-height: 1.3; }
+
+  @media (max-width: 1180px) {
+    .mega__in { grid-template-columns: 1fr 1fr; }
+    .mega__feat { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .nav, .hdr__cta { display: none; }
+    .burger { display: block; }
+    .hdr__act { margin-left: auto; gap: 8px; }
+    .hdr__tel { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  @media (max-width: 640px) {
+    .hdr__tel { display: none; }
+  }
+</style>

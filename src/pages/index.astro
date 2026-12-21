@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/cta/CtaBand.astro';
+import Button from '../components/ui/Button.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title={`${site.name} | Layout preview`} description={site.description}>
+  <!-- Step 1 placeholder: exercises the shared layout only. Replaced by the real home page in step 7/8. -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Step 1 · layout preview</p>
+      <h1 class="h1" data-reveal>Critical materials.<br />On site, on schedule.</h1>
+      <p class="lede lede--lg" data-reveal style="margin-top: 24px">
+        Placeholder page that exercises the header, Solutions menu, buttons, CTA band and footer.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
+        <Button href="/contact/" arrow>Primary</Button>
+        <Button href="#" variant="line">Line</Button>
+        <Button href="#" variant="light" class="demo-light">Light</Button>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec--grey" style="min-height: 80vh">
+    <div class="wrap"><h2 class="h2" data-reveal>Scroll filler</h2></div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .demo-light { box-shadow: inset 0 0 0 1px var(--line-2); }
+</style>

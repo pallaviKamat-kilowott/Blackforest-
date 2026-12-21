@@ -1,6 +1,6 @@
 # PLAN: Blackforest Supply website
 
-Status: **approved. Step 1 in progress.** See `CLAUDE.md` for context, tokens and conventions.
+Status: **approved. Step 1 (scaffold, tokens, shared layout) done. Step 2 awaiting go-ahead.** See `CLAUDE.md` for context, tokens and conventions.
 
 ## 1. Decisions (approved)
 

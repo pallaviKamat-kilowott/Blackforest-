@@ -1,0 +1,21 @@
+---
+import Button from '../ui/Button.astro';
+import { site } from '../../config/site';
+---
+<div class="mbar" data-mbar>
+  <Button href={site.phone.href} variant="line">Call</Button>
+  <Button href="/contact/" arrow>Request a quote</Button>
+</div>
+
+<style is:global>
+  .mbar { display: none; }
+  @media (max-width: 640px) {
+    .mbar {
+      display: grid; grid-template-columns: auto 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.4s var(--e);
+    }
+    .mbar.is-on { transform: none; }
+    .mbar .btn--line { padding: 0 22px; }
+  }
+</style>

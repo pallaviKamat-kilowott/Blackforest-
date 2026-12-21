@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import markDark from '../../assets/img/bf-mark-dark.png';
+import markLight from '../../assets/img/bf-mark.png';
+import { site } from '../../config/site';
+
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<a class:list={['logo', { 'logo--light': light }]} href="/" aria-label={`${site.name} home`}>
+  <Image src={light ? markLight : markDark} width={84} height={56} alt="" loading="eager" />
+  <span>{site.nameParts.first} <b>{site.nameParts.second}</b></span>
+</a>
+
+<style is:global>
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-head); font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); flex: none; }
+  .logo img { width: 42px; height: auto; }
+  .logo b { font-weight: 500; color: var(--ink); }
+  .logo--light { color: #fff; }
+  .logo--light b { color: var(--gold-l); }
+</style>
