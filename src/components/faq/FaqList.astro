@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { scope: string; heading?: string; lede?: string; moreHref?: string }
+const { scope, heading = 'Questions, answered', lede = 'Straight answers on what we supply, data center work and how quoting works.', moreHref = '/contact/' } = Astro.props;
+const items = (await getCollection('faqs')).filter((f) => f.data.scope.includes(scope));
+---
+<section class="sec" id="faq">
+  <div class="wrap">
+    <header class="shead shead--c">
+      <h2 class="h2" data-reveal>{heading}</h2>
+      <p class="lede" data-reveal>{lede}</p>
+    </header>
+    <div class="faq" data-stagger>
+      {items.map((f, i) => (
+        <details class="qa" open={i === 0}>
+          <summary><span class="q">{f.data.question}</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>{f.data.answer}</p></div>
+        </details>
+      ))}
+    </div>
+    <p class="faq__more">Can not find your answer? <a class="tlink" href={moreHref}>Ask a specialist</a></p>
+  </div>
+</section>
+<script>
+  import '../../scripts/faq';
+</script>
+<style is:global>
+.faq{max-width:1040px;margin:0 auto;display:grid;gap:12px}
+.qa{background:var(--grey);border-radius:0;padding:0 32px;transition:background .3s}
+.qa:hover{background:var(--grey-2)}
+.qa[open]{background:var(--grey)}
+.qa summary{list-style:none;display:grid;grid-template-columns:1fr 24px;gap:24px;align-items:center;padding:28px 0;cursor:pointer;font-family:var(--f-head);font-weight:500;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa .q{display:flex;gap:12px;align-items:baseline}
+.qa .q::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;transform:translateY(-2px)}
+.qa .pm{position:relative;width:14px;height:14px;justify-self:end}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--ink);transition:transform .5s var(--e)}
+.qa .pm::after{transform:rotate(90deg)}
+.qa[open] .pm::after{transform:rotate(0)}
+.qa__a{overflow:hidden}
+.qa__a p{padding:0 40px 28px 18px;font-size:.9375rem;line-height:1.6;color:var(--ink-2);max-width:72ch}
+.faq__more{text-align:center;margin-top:32px;font-size:var(--fs-sm);color:var(--ink-3)}
+.faq{gap:0;border-top:1px solid var(--line)}
+.qa,.sec--grey .qa,.qa[open]{background:transparent;padding:0 8px;border-bottom:1px solid var(--line)}
+.qa:hover{background:transparent}
+.qa summary:hover .q{color:var(--gold-d)}
+.qa .q::before{border-radius:0}
+@media (max-width:640px){.qa{padding:0 20px}.qa summary{padding:20px 0;font-size:1rem}.qa__a p{padding:0 0 20px 18px}}
+</style>

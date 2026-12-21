@@ -1,0 +1,150 @@
+---
+import { getImage } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import { solutions } from '../../data/nav';
+import { plannerSection, plannerSteps, plannerRules, stageLabels, typeLabels } from '../../data/planner';
+
+// Client data: rules + thumbnails + labels, so the script holds no copy of its own.
+const tiles = Object.fromEntries(
+  await Promise.all(
+    Object.entries(plannerRules).map(async ([slug, rule]) => {
+      const src = solutions.find((s) => s.slug === slug)!.feat.image;
+      const img = await getImage({ src, width: 480, format: 'webp' });
+      return [slug, { ...rule, image: img.src }];
+    }),
+  ),
+);
+const data = JSON.stringify({ rules: tiles, stageLabels, typeLabels });
+---
+<section class="sec" id="planner">
+  <div class="wrap">
+    <header class="shead shead--c">
+      <p class="eyebrow">{plannerSection.eyebrow}</p>
+      <h2 class="h2" data-reveal>{plannerSection.heading}</h2>
+      <p class="lede" data-reveal>{plannerSection.lede}</p>
+    </header>
+    <div class="fx" data-reveal data-planner>
+      <div class="fx__bar">
+        <span class="fx__id"><i class="fx__live"></i>Project planner</span>
+        <ol class="fx__prog" aria-label="Progress">
+          {plannerSteps.map((s, i) => <li><button type="button" data-goto={i} class={i === 0 ? 'is-on' : ''}>{s.progress}<i></i></button></li>)}
+        </ol>
+      </div>
+      <div class="fx__body">
+        <form class="fx__q" data-planner-form>
+          {plannerSteps.map((s, i) => (
+            <fieldset class={`fx__s${i === 0 ? ' is-on' : ''}`} data-s={i}>
+              <legend><span class="fx__k">Step 0{i + 1} of 0{plannerSteps.length}</span>{s.title}</legend>
+              <p class="fx__hint">{s.hint}</p>
+              <div class="fx__opts">
+                {s.options.map(([value, label]) => <label class="fx__o"><input type={s.input} name={s.name} value={value} /><span>{label}</span></label>)}
+              </div>
+            </fieldset>
+          ))}
+          <div class="fx__nav">
+            <button type="button" class="fx__back" data-fprev>Back</button>
+            <button type="button" class="btn btn--primary" data-fnext><span data-fnl>Next</span><svg class="i-arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" /></svg></button>
+          </div>
+        </form>
+        <aside class="fx__out" aria-live="polite">
+          <div class="fx__outhead"><b>Live match</b><span data-fcount>0 matches</span></div>
+          <div class="fx__list" data-plan-list>
+            <div class="fx__idle"><span class="fx__radar" aria-hidden="true"><i></i><i></i><i></i></span><p>Answer the questions to see your matches.</p></div>
+          </div>
+          <div class="fx__actions">
+            <Button href="/contact/" arrow data-plan-cta>Send shortlist for a quote</Button>
+            <a class="fx__link" href="/contact/#book">Talk to a specialist</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script type="application/json" id="planner-data" set:html={data} />
+  </div>
+</section>
+<script>
+  import '../../scripts/planner';
+</script>
+<style is:global>
+.fx{max-width:1240px;margin:0 auto;padding:10px;background:var(--green);border:1px solid var(--green);border-radius:0;box-shadow:0 40px 90px -45px rgba(31,38,25,.55)}
+.fx__bar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:32px;padding:18px 22px 22px}
+.fx__id{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-head);font-size:.875rem;font-weight:500;color:#fff}
+.fx__live{width:7px;height:7px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 0 4px rgba(210,180,127,.2)}
+.fx__prog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:620px;width:100%;justify-self:end}
+.fx__prog button{position:relative;width:100%;display:block;padding:0 0 10px;font-family:var(--f-head);font-size:.9375rem;font-weight:500;color:rgba(255,255,255,.5);text-align:left;cursor:pointer;transition:color .4s}
+.fx__prog button i{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.fx__prog button i::after{content:"";position:absolute;inset:0;border-radius:999px;background:#fff;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .8s var(--e)}
+.fx__prog button.is-on{color:#fff}
+.fx__prog button.is-on i::after{--p:.5}
+.fx__prog button.is-done{color:rgba(255,255,255,.78)}
+.fx__prog button.is-done i::after{--p:1;background:var(--gold-l)}
+.fx__prog button.is-on.is-done{color:#fff}
+.fx__body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;min-height:540px}
+.fx__q,.fx__out{background:var(--grey);border:1px solid #efefed;border-radius:0}
+.fx__q{padding:40px 40px 32px;display:flex;flex-direction:column;min-width:0}
+.fx__s{border:0;margin:0;padding:0;min-width:0}
+.js .fx__s{display:none}
+.js .fx__s.is-on{display:block;animation:fadeUp .5s var(--e) both}
+.fx__s legend{padding:0;display:block;width:100%;font-family:var(--f-head);font-size:clamp(28px,1.4rem + 1vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.fx__k{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);margin-bottom:18px;font-weight:400}
+.fx__hint{margin:10px 0 28px;font-size:.9375rem;color:var(--ink-3)}
+.fx__opts{display:flex;flex-wrap:wrap;gap:10px}
+.fx__o{position:relative}
+.fx__o input{position:absolute;opacity:0;pointer-events:none}
+.fx__o span{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:0;font-family:var(--f-head);font-size:.9375rem;font-weight:500;color:var(--ink-2);background:#fff;border:1px solid #e6e4df;cursor:pointer;user-select:none;transition:background .3s,border-color .3s,color .3s,transform .2s}
+.fx__o span::after{content:"";width:0;height:10px;opacity:0;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-1px,-2px);transition:width .35s var(--e),margin .35s var(--e),opacity .25s}
+.fx__o:hover span{border-color:var(--line-2);color:var(--ink)}
+.fx__o input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.fx__o input:checked+span::after{width:5px;margin-left:12px;opacity:1}
+.fx__o input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.fx__o:active span{transform:scale(.97)}
+.fx__nav{margin-top:auto;padding-top:40px;display:flex;justify-content:space-between;align-items:center}
+.fx__back{font-family:var(--f-head);font-size:.9375rem;font-weight:500;color:var(--ink-3);height:44px;cursor:pointer;transition:color .3s,opacity .3s}
+.fx__back:hover{color:var(--ink)}
+.fx__back[disabled]{opacity:0;pointer-events:none}
+html:not(.js) .fx__nav,html:not(.js) .fx__prog{display:none}
+html:not(.js) .fx__s+.fx__s{margin-top:40px}
+.fx__out{padding:28px;display:flex;flex-direction:column;min-width:0}
+.fx__out.is-ping{animation:fxPing 1s var(--e)}
+@keyframes fxPing{0%{box-shadow:0 0 0 2px var(--gold)}100%{box-shadow:0 0 0 2px rgba(184,149,90,0)}}
+.fx__outhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px}
+.fx__outhead b{font-family:var(--f-head);font-size:1rem;font-weight:500}
+.fx__outhead span{font-size:.78rem;color:var(--ink-2);padding:6px 12px;border-radius:0;background:#fff;border:1px solid #e6e4df}
+.fx__list{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px;padding:0 0 22px}
+.fx__list .fx__idle,.fx__list .fx__none{grid-column:1/-1}
+.fx__idle{display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;min-height:260px}
+.fx__idle p{font-size:.9375rem;color:var(--ink-3)}
+.fx__radar{position:relative;width:96px;height:96px}
+.fx__radar i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(184,149,90,.55);animation:fxRing 3s ease-out infinite}
+.fx__radar i:nth-child(2){animation-delay:1s}
+.fx__radar i:nth-child(3){animation-delay:2s}
+.fx__radar::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold)}
+@keyframes fxRing{0%{transform:scale(.15);opacity:1}100%{transform:scale(1);opacity:0}}
+.fx__tile{display:flex;flex-direction:column;gap:6px;padding:8px 8px 14px;border:1px solid #e6e4df;border-radius:0;background:#fff;transition:border-color .35s var(--e),transform .45s var(--e);animation:fadeUp .45s var(--e) both}
+.fx__tile:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.fx__timg{display:block;width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:var(--grey-2);margin-bottom:6px}
+.fx__timg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.fx__tile:hover .fx__timg img{transform:scale(1.06)}
+.fx__tk{padding:0 6px;font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-d)}
+.fx__tname{padding:0 6px;font-family:var(--f-head);font-size:.875rem;font-weight:500;line-height:1.35;color:var(--ink)}
+.fx__none{padding:24px 0;font-size:.9375rem;color:var(--ink-3)}
+.fx__actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #e6e4df}
+.fx__link{font-size:var(--fs-sm);font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.fx__link:hover{text-decoration-color:var(--ink)}
+@media (max-width:991px){
+  .fx__body{grid-template-columns:minmax(0,1fr);min-height:0}
+  .fx__bar{grid-template-columns:1fr;gap:18px;padding:14px 16px 18px}
+  .fx__prog{justify-self:stretch;max-width:none}
+  .fx__q,.fx__out{padding:28px 22px}
+}
+@media (max-width:767px){
+  .fx{padding:8px;border-radius:0}
+  .fx__q,.fx__out{border-radius:0;padding:24px 18px}
+  .fx__prog button{font-size:.8125rem}
+  .fx__s legend{font-size:26px}
+  .fx__hint{margin-bottom:22px}
+  .fx__o span{padding:0 16px;font-size:.875rem}
+  .fx__idle{min-height:180px}
+  .fx__actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.fx__radar i{animation:none}}
+</style>

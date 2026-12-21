@@ -1,0 +1,24 @@
+- id: what-we-do
+  question: What does Blackforest Supply do?
+  answer: Blackforest Supply is a specialty construction supplier based in Columbus, Ohio. We source hard-to-get building systems for data centers and other mission-critical projects, and we plan supply from pre-construction through closeout so critical materials arrive before the schedule needs them.
+  scope: [home]
+- id: what-we-sell
+  question: What does Blackforest Supply sell?
+  answer: "Four groups of building systems: exterior architectural systems such as facades and metal panels, envelope performance components such as air barriers and expansion joints, high-end interior finishes, and adaptive technology interiors such as raised floors and containment. We also provide data center retrofit and expansion support, managed jobsite equipment and prefab or modular systems integration."
+  scope: [home]
+- id: data-centers
+  question: Do you work on data center projects?
+  answer: Yes. Data centers are our main focus, including new builds, phased expansions and Day 2 retrofit work in live facilities. We plan long-lead items early, hold critical stock and coordinate deliveries around controlled site access.
+  scope: [home]
+- id: partner-vs-supplier
+  question: How is a strategic supply partner different from a supplier?
+  answer: "A supplier quotes the line items you send. A strategic partner gets involved before the order: we review the specification for long-lead risk, propose approved alternatives, hold critical stock and release material in install sequence, then stay involved through closeout."
+  scope: [home]
+- id: pricing
+  question: How do I get pricing?
+  answer: Pricing depends on product, quantity, finish and delivery schedule, so every project is quoted. Send a spec section, takeoff or short description through the quote form and a specialist replies within one business day with pricing and confirmed lead times.
+  scope: [home]
+- id: areas
+  question: Which areas do you serve?
+  answer: We are based in Columbus, Ohio and support projects across Ohio, the Midwest and nationally for data center and mission-critical work.
+  scope: [home]

@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import { roles, rolesSection } from '../../data/roles';
+const arrow = '<path d="M1 7h12M8 2l5 5-5 5"/>';
+---
+<section class="sec sec--grey" id="roles">
+  <div class="wrap">
+    <div class="split-head">
+      <div class="shead"><p class="cx__eb cx__eb--dark"><i></i>{rolesSection.eyebrow}</p><h2 class="h2" data-reveal>{rolesSection.heading}</h2></div>
+      <p class="lede" data-reveal>{rolesSection.lede}</p>
+    </div>
+    <div class="roles" data-tabs>
+      <div class="roles__bar" role="tablist" aria-label="Your role" aria-orientation="vertical">
+        {roles.map((r, i) => (
+          <button type="button" role="tab" id={`rl-t${i + 1}`} aria-controls={`rl-p${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="roles__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="roles__tx"><b>{r.tab}</b><small>{r.tagline}</small></span>
+            <svg class="roles__ar" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" set:html={arrow} />
+          </button>
+        ))}
+      </div>
+      <div class="roles__panels">
+        {roles.map((r, i) => (
+          <div class={`roles__panel${i === 0 ? ' is-on' : ''}`} role="tabpanel" id={`rl-p${i + 1}`} aria-labelledby={`rl-t${i + 1}`} hidden={i !== 0 || undefined}>
+            <figure class="roles__img">
+              <Image src={r.image} alt="" width={1200} height={700} widths={[600, 900, 1200]} sizes="(max-width: 991px) 100vw, 900px" loading="lazy" />
+              <figcaption><span>{r.kicker}</span><h3 class="h3">{r.headline}</h3></figcaption>
+            </figure>
+            <div class="roles__body">
+              <ul class="ticks">{r.ticks.map((t) => <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" /></svg>{t}</li>)}</ul>
+              <Button href={`/contact/?role=${encodeURIComponent(r.role)}`} size="sm" arrow>Request a quote</Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/tabs';
+</script>
+<style is:global>
+.roles{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:clamp(16px,2vw,24px);align-items:start}
+.roles__bar{display:flex;flex-direction:column;gap:8px;position:sticky;top:calc(var(--hdr) + 24px)}
+.roles__bar button{display:flex;align-items:center;gap:16px;width:100%;min-height:80px;padding:16px 20px;border-radius:0;background:transparent;text-align:left;color:var(--ink-3);border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.roles__bar button:hover{background:#fff;color:var(--ink)}
+.roles__bar button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.roles__n{flex:none;font-family:var(--f-mono);font-size:var(--fs-xs);opacity:.6}
+.roles__tx{flex:1;display:flex;flex-direction:column;gap:3px}
+.roles__tx b{font-family:var(--f-head);font-weight:500;font-size:1.0625rem;color:inherit}
+.roles__tx small{font-size:var(--fs-xs);opacity:.7}
+.roles__ar{flex:none;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s var(--e)}
+.roles__bar button[aria-selected="true"] .roles__ar,.roles__bar button:hover .roles__ar{opacity:1;transform:none}
+.roles__panels{background:#fff;border-radius:0;overflow:hidden}
+.roles__panel[hidden]{display:none}
+.roles__panel.is-on{animation:fadeUp .5s var(--e) both}
+.roles__img{position:relative;margin:0;aspect-ratio:16/8;overflow:hidden}
+.roles__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--e)}
+.roles__panel.is-on .roles__img img{transform:scale(1)}
+.roles__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72) 100%)}
+.roles__img figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(20px,3vw,36px);color:#fff}
+.roles__img figcaption span{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:10px}
+.roles__img .h3{color:#fff;max-width:20ch}
+.roles__body{padding:clamp(20px,3vw,36px)}
+.roles__body .btn{margin-top:24px}
+@media (max-width:991px){
+  .roles{grid-template-columns:1fr}
+  .roles__bar{position:static;display:grid;grid-template-columns:1fr 1fr}
+  .roles__bar button{min-height:64px;padding:12px 14px;gap:10px}
+  .roles__ar{display:none}
+}
+@media (max-width:767px){
+  .roles__tx small{display:none}
+  .roles__tx b{font-size:.875rem}
+  .roles__img{aspect-ratio:4/3}
+}
+.roles__bar{gap:0}
+.roles__bar button+button{border-top:0}
+.roles__bar button[aria-selected="true"]{box-shadow:none}
+.roles__img{position:relative}
+</style>

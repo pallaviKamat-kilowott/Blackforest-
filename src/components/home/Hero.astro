@@ -1,0 +1,134 @@
+---
+import Button from '../ui/Button.astro';
+import { hero } from '../../data/home';
+const first = hero.slides[0];
+---
+<section class="hero" data-hero>
+  <div class="hero__media" aria-hidden="true">
+    {hero.slides.map((s, i) => (
+      <div class={`hero__slide${i === 0 ? ' is-on' : ''}`} data-dur={s.seconds} style={`background-image:url('${s.poster.src}')`} data-l={s.label} data-h={s.headline.join('|')}>
+        <video class="hero__vid" poster={s.poster.src} muted playsinline loop preload={i === 0 ? 'auto' : 'none'} data-src={s.video}>
+          {i === 0 && <source src={s.video} type="video/mp4" />}
+        </video>
+      </div>
+    ))}
+    <div class="hero__shade"></div>
+    <div class="hero__lines">
+      <i class="hl hl--h hl--t"></i><i class="hl hl--h hl--b"></i>
+      <div class="hero__lbox">
+        <i class="hl hl--v hl--m"></i><i class="hl hl--v hl--r"></i>
+        <b class="hx hx--m hx--t"></b><b class="hx hx--r hx--t"></b><b class="hx hx--m hx--b"></b><b class="hx hx--r hx--b"></b>
+        <p class="hero__spec"><span>{hero.spec.label}</span>{hero.spec.value}</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__pill"><span class="dot"></span>{hero.pill}</p>
+      <h1 class="h1" data-hero-h1>{first.headline[0]}<br />{first.headline[1]}</h1>
+      <div class="hero__act">
+        <Button href="/contact/" variant="light" arrow>Request a quote</Button>
+        <Button href="#lead-time-check" variant="glass">Get a free lead-time check</Button>
+      </div>
+      <p class="hero__micro"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" /></svg> {hero.micro}</p>
+    </div>
+    <div class="hero__side">
+      <p class="hero__lede">{hero.lede}</p>
+      <div class="hero__nav" role="group" aria-label="Hero slides">
+        <p class="hero__now" aria-live="polite"><span data-hero-n>01 / 0{hero.slides.length}</span><b data-hero-lbl>{first.label}</b></p>
+        <div class="hero__arrows">
+          <button type="button" class="hero__arr" data-hero-prev aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 7H1M6 2L1 7l5 5" /></svg></button>
+          <button type="button" class="hero__arr" data-hero-next aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/hero';
+</script>
+<style is:global>
+.hero{position:relative;margin:0;min-height:calc(100svh - var(--hdr));display:flex;align-items:flex-end;overflow:hidden;border-radius:0;padding:clamp(96px,14vh,160px) 0 clamp(32px,5vh,56px);background:#1a1a1a;color:#fff;isolation:isolate}
+.hero__media{position:absolute;inset:0;z-index:-1}
+.hero__slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.hero__slide.is-on{opacity:1}
+.hero__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.08) 26%,rgba(0,0,0,.28) 52%,rgba(0,0,0,.74) 100%),linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.12) 45%,rgba(0,0,0,0) 65%)}
+.hero__grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(32px,5vw,80px);align-items:end}
+.hero__copy{max-width:780px}
+.hero__pill{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero__pill .dot{background:var(--gold-l)}
+.hero .h1{color:#fff;font-size:clamp(2.1rem,1.4rem + 2.2vw,3.5rem);line-height:1.04;letter-spacing:-.035em;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+.hero__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn--glass{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn--glass:hover{background:rgba(255,255,255,.22);color:#fff}
+.hero__micro{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:var(--fs-sm);color:rgba(255,255,255,.75)}
+.hero__micro svg{color:var(--gold-l)}
+.hero__side{display:flex;flex-direction:column;gap:20px}
+.hero__lede{font-size:.9375rem;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.55)}
+@media (min-width:992px) and (max-width:1240px){
+  .hero__grid{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+}
+@media (max-width:991px){
+  .hero__grid{grid-template-columns:1fr;gap:28px}
+  .hero__side{max-width:520px}
+}
+@media (max-width:767px){
+  .hero{padding:88px 0 20px;min-height:calc(100svh - var(--hdr))}
+  .hero__pill{margin-bottom:16px}
+  .hero__act{margin-top:24px}
+  .hero__act .btn{flex:1 1 100%}
+  .hero__lede{display:none}
+  .hero__shade{background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.08) 22%,rgba(0,0,0,.48) 50%,rgba(0,0,0,.8) 100%)}
+}
+.hero{--ht:24%;--hb:clamp(24px,4vh,44px);--side:360px;--cp:32px;--cellw:calc(var(--side) + var(--cp) * 2);padding-bottom:var(--hb)}
+.hero__grid{grid-template-columns:minmax(0,1fr) var(--cellw);gap:0;align-items:stretch}
+.hero__copy{align-self:end;padding:0 var(--cp) 36px 0}
+.hero__side{justify-content:flex-end;gap:28px}
+.hero__lede{padding:0 var(--cp)}
+.hero__lines{position:absolute;inset:0;pointer-events:none}
+.hero__lbox{position:absolute;top:0;bottom:0;left:0;right:0;max-width:var(--max);margin:0 auto}
+.hl{position:absolute;display:block;background:rgba(255,255,255,.16)}
+.hl--h{left:0;right:0;height:1px;transform-origin:left;animation:hlX 1.4s cubic-bezier(.76,0,.24,1) .2s both}
+.hl--t{top:var(--ht)}
+.hl--b{bottom:var(--hb)}
+.hl--v{top:0;bottom:0;width:1px;transform-origin:top;animation:hlY 1.6s cubic-bezier(.76,0,.24,1) .35s both}
+.hl--r{right:var(--gut)}
+.hl--m{right:calc(var(--gut) + var(--cellw))}
+.hx{position:absolute;width:11px;height:11px;margin:-5px 0 0 -5px;opacity:0;animation:hxIn .5s ease 1.4s both}
+.hx::before,.hx::after{content:"";position:absolute;background:rgba(255,255,255,.8)}
+.hx::before{left:5px;top:0;width:1px;height:11px}
+.hx::after{top:5px;left:0;height:1px;width:11px}
+.hx--t{top:var(--ht)}
+.hx--b{top:calc(100% - var(--hb))}
+.hx--r{left:calc(100% - var(--gut))}
+.hx--m{left:calc(100% - var(--gut) - var(--cellw))}
+.hero__spec{position:absolute;top:calc(var(--ht) + 1px);left:calc(100% - var(--gut) - var(--cellw) + 1px);padding:16px var(--cp) 16px;font-size:1rem;color:#fff;background:rgba(12,12,12,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;animation:hxIn .6s ease 1.5s both}
+
+.hero__spec span{display:block;font-size:.75rem;font-weight:500;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:4px}
+@keyframes hlX{from{transform:scaleX(0)}to{transform:none}}
+@keyframes hlY{from{transform:scaleY(0)}to{transform:none}}
+@keyframes hxIn{from{opacity:0}to{opacity:1}}
+@media (max-width:1240px){.hero{--side:280px;--cp:24px}}
+@media (max-width:991px){
+  .hero{--ht:18%}
+  .hl--v,.hx,.hero__spec{display:none}
+  .hero__grid{grid-template-columns:1fr;gap:0}
+  .hero__copy{padding:0 0 28px}
+  .hero__side{max-width:none}
+  .hero__lede{padding:0;max-width:520px}
+}
+@media (prefers-reduced-motion:reduce){.hl,.hx,.hero__spec{animation:none;opacity:1}}
+.hero__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--cp) 20px}
+.hero__now{display:flex;align-items:baseline;gap:14px;min-width:0;font-size:.875rem;color:rgba(255,255,255,.75);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero__now span{flex:none;font-variant-numeric:tabular-nums;color:#fff}
+.hero__now b{font-weight:500;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero__arrows{display:flex;gap:8px;flex:none}
+.hero__arr{display:grid;place-items:center;width:44px;height:44px;border-radius:0;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(12,12,12,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s,color .25s,border-color .25s}
+.hero__arr:hover{background:#fff;color:var(--ink);border-color:#fff}
+.hero__arr:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+@media (max-width:991px){.hero__nav{padding:0 0 16px}}
+.hero__pill{font-family:var(--f-body);letter-spacing:0;font-weight:500;font-size:.8125rem;line-height:1.4;margin-bottom:var(--eb-gap)}
+.is-split.is-out .split-w>span{transform:translateY(-105%);transition:transform .45s cubic-bezier(.7,0,.84,0);transition-delay:calc(var(--i) * 25ms)}
+.no-motion .hero__slide:not(.is-on){display:none}
+</style>

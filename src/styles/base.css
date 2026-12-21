@@ -82,3 +82,46 @@ main { padding-top: var(--hdr); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Shared small bits ported from the prototype */
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nw { white-space: nowrap; }
+.cx__eb { display: flex; align-items: center; gap: 10px; font-size: .8125rem; font-weight: 500; line-height: 1.4; margin-bottom: var(--eb-gap, 16px); }
+.cx__eb i { width: 10px; height: 10px; border-radius: 2px; background: var(--gold); }
+.cx__eb--dark { color: var(--ink); }
+.sec--black .cx__eb, .sec--black .h2 { color: #fff; }
+.sec--black .lede { color: rgba(255,255,255,.7); }
+.ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.ticks li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); font-size: .9375rem; }
+.ticks svg { flex: none; margin-top: 5px; color: var(--gold-d); }
+@media (max-width: 640px) { .ticks { grid-template-columns: 1fr; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+:root { --eb-gap: 16px; --lede-gap: 20px; }
+.eyebrow { font-family: var(--f-body); letter-spacing: 0; font-weight: 500; display: flex; width: fit-content; font-size: .8125rem; line-height: 1.4; margin-bottom: var(--eb-gap); }
+.shead--c .eyebrow { margin-left: auto; margin-right: auto; }
+.shead .lede, .h2 + .lede { margin-top: var(--lede-gap); }
+
+/* Forms (shared by the lead-time check, quote forms and contact) */
+.f { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.f > span { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-2); }
+.f input, .f select, .f textarea { width: 100%; min-height: 46px; padding: 12px 14px; border: 1px solid transparent; border-radius: 0; background: var(--grey); font: inherit; font-size: .9375rem; color: var(--ink); transition: border-color .2s, background .2s, box-shadow .2s; -webkit-appearance: none; appearance: none; }
+.f select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='M2 3.5l3 3 3-3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.f input:hover, .f select:hover, .f textarea:hover { background-color: var(--grey-2); }
+.f input:focus, .f select:focus, .f textarea:focus { outline: 0; background-color: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(184,149,90,.25); }
+.f.is-err input, .f.is-err select { border-color: #b3261e; background-color: #fff; }
+.f .err { font-size: var(--fs-xs); color: #b3261e; }
+.file { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border: 1px dashed var(--line-2); font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; transition: border-color .2s, background .2s; }
+.file:hover, .file.is-drag { border-color: var(--gold); background: rgba(184,149,90,.06); }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.file svg { flex: none; color: var(--gold-d); }
+.file small { display: block; font-size: var(--fs-xs); color: var(--ink-3); margin-top: 4px; }
+.ok { display: none; }
+.ok.is-on { display: block; animation: fadeUp .5s var(--e) both; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Eyebrow-style labels use the body face (prototype "heading rhythm" layer), not mono. */
+html .hero__pill, html .lcheck__pill, html .fx__k, html .roles__img figcaption span, html .svx__k, html .mega__h, html .mega__fl, html .mnav__h, html .ftr__h {
+  font-family: var(--f-body); letter-spacing: 0; font-weight: 500;
+}
+.lcheck__pill { display: flex; width: fit-content; font-size: .8125rem; line-height: 1.4; margin-bottom: 20px; }
